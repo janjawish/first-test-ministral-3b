@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Ministral Arcade Cam</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="title-bar">
+        <div class="title-left">MINISTRAL</div>
+        <div class="title-center">ARCADE CAM</div>
+        <div class="title-right">WEBGPU</div>
+      </header>
+
+      <main class="layout">
+        <!-- Écran arcade -->
+        <section class="screen">
+          <div class="screen-frame">
+            <div class="scanlines"></div>
+            <video id="camera" autoplay muted playsinline></video>
+
+            <!-- Sous-titres -->
+            <div class="subtitles">
+              <p id="subtitle-text" class="subtitle-line">INSERT COIN TO START 🎯</p>
+              <span class="subtitle-cursor">▌</span>
+            </div>
+          </div>
+
+          <!-- Barre d’état -->
+          <div class="status-bar">
+            <span id="webgpu-status">GPU: checking...</span>
+            <span id="model-status">MODEL: idle</span>
+            <span id="caption-counter">CAPTIONS: 0</span>
+          </div>
+        </section>
+
+        <!-- Panneau de contrôle -->
+        <section class="side-panel">
+          <div class="panel-block">
+            <h2>CONTROLS</h2>
+            <button id="start-button" class="button primary">
+              INSERT COIN / START
+            </button>
+            <button id="toggle-loop-button" class="button secondary" disabled>
+              LOOP: OFF
+            </button>
+          </div>
+
+          <div class="panel-block">
+            <h2>ARCADE PROMPT</h2>
+            <label class="field">
+              <span>Style</span>
+              <select id="style-select">
+                <option value="caster">
+                  Caster arcade FR (par défaut)
+                </option>
+                <option value="announcer">
+                  Speaker d'intro dramatique
+                </option>
+                <option value="chill">
+                  Commentaire calme et descriptif
+                </option>
+              </select>
+            </label>
+          </div>
+
+          <div class="panel-block">
+            <h2>STATS</h2>
+            <div class="stats-grid">
+              <div class="stat">
+                <span class="stat-label">TTFT</span>
+                <span id="stat-ttft" class="stat-value">- ms</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">TOKENS / S</span>
+                <span id="stat-tps" class="stat-value">-</span>
+              </div>
+            </div>
+            <p class="hint">
+              Premier run: le modèle (~3 Go) est téléchargé dans ton navigateur,
+              donc ça prend un peu de temps la première fois. Ensuite, c'est en cache. 
+            </p>
+          </div>
+
+          <div class="panel-block log-block">
+            <h2>CAPTION LOG</h2>
+            <div id="log" class="log"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Ministral 3 3B ONNX · WebGPU via Transformers.js</span>
+        <span>
+          Navigateur récent requis (Chrome/Edge 113+, Safari 17.4+, etc.). 
+        </span>
+      </footer>
+    </div>
+
+    <!-- Code principale -->
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
